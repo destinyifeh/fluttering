@@ -92,13 +92,13 @@ flutter:
 # splash screen
 flutter_native_splash:
   color: '#000A4A'
-  image: assets/images/logo_square.png
+  image: assets/images/verify.png
   android: true
   ios: true
   fullscreen: true
   android_12:
     color: '#000A4A'
-    image: assets/images/logo_square.png
+    image: assets/images/verify.png
 
 # launch icon
 flutter_launcher_icons:

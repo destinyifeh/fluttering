@@ -51,6 +51,8 @@ final quickActions = [
 
 class AppConfig {
   static final String userApiBaseUrl = dotenv.env['GET_USER_API_URL']!;
+  static final String userPhotoApiBaseUrl =
+      dotenv.env['GET_USER_PHOTO_API_URL']!;
 }
 
 

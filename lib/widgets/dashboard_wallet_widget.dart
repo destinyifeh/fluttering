@@ -20,12 +20,19 @@ class _DashboardWalletWidgetState extends State<DashboardWalletWidget> {
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text('Copied!'),
+          content: Text(
+            'Copied!',
+            style: TextStyle(color: Color(0XFF000A4A)),
+            textAlign: TextAlign.center,
+          ),
           duration: Duration(seconds: 2),
-          backgroundColor: Color(0XFF000A4A),
+          backgroundColor: Colors.white,
           behavior: SnackBarBehavior.floating,
+          padding: EdgeInsets.zero,
 
-          width: MediaQuery.of(context).size.width * 0.50,
+          width: MediaQuery.of(context).size.width > 420
+              ? MediaQuery.of(context).size.width * 0.20
+              : MediaQuery.of(context).size.width * 0.30,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),

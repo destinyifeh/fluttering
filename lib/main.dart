@@ -1,10 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 import '../views/pages/welcome_page.dart';
 
 void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load(fileName: ".env");
+
+  // SystemChrome.setSystemUIOverlayStyle(
+  //   const SystemUiOverlayStyle(
+  //     systemNavigationBarColor: Color(0xFFF9F9F9), // bottom system bar
+  //     systemNavigationBarIconBrightness: Brightness.dark,
+  //     statusBarColor: Colors.transparent,
+  //     statusBarIconBrightness: Brightness.dark,
+  //   ),
+  // );
   runApp(const MyApp());
 }
 
@@ -67,6 +78,7 @@ class _MyHomePageState extends State<MyHomePage> {
     // fast, so that you can just rebuild anything that needs updating rather
     // than having to individually change instances of widgets.
     return Scaffold(
+      backgroundColor: Color(0XFF000A4A),
       appBar: AppBar(
         // TRY THIS: Try changing the color here to a specific color (to
         // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
@@ -76,6 +88,18 @@ class _MyHomePageState extends State<MyHomePage> {
         // the App.build method, and use it to set our appbar title.
         //title: Text(widget.title),
         backgroundColor: const Color(0XFF000A4A),
+        systemOverlayStyle: SystemUiOverlayStyle(
+          // Top Bar (Status Bar)
+          statusBarColor: Colors.transparent,
+          statusBarIconBrightness:
+              Brightness.light, // White icons for dark blue background
+          statusBarBrightness: Brightness.dark, // For iOS (White icons)
+          // Bottom Bar (Navigation Bar)
+          systemNavigationBarColor: Color(0XFF000A4A), // Light grey
+          systemNavigationBarIconBrightness:
+              Brightness.light, // Dark icons for light bar
+        ),
+
         // foregroundColor: Colors.red,
       ),
       body: SafeArea(

@@ -1,5 +1,6 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'login_page.dart';
 import 'signup_page.dart';
@@ -21,6 +22,17 @@ class _OnboardingState extends State<OnboardingPage> {
       extendBodyBehindAppBar: true,
       backgroundColor: Colors.white,
       appBar: AppBar(
+        systemOverlayStyle: const SystemUiOverlayStyle(
+          // Top Bar (Status Bar)
+          statusBarColor: Colors.transparent,
+          statusBarIconBrightness:
+              Brightness.light, // White icons for dark blue background
+          statusBarBrightness: Brightness.light, // For iOS (White icons)
+          // Bottom Bar (Navigation Bar)
+          systemNavigationBarColor: Colors.white, // Light grey
+          systemNavigationBarIconBrightness:
+              Brightness.dark, // Dark icons for light bar
+        ),
         surfaceTintColor: Colors.transparent,
         backgroundColor: Colors.transparent,
         elevation: 0,
